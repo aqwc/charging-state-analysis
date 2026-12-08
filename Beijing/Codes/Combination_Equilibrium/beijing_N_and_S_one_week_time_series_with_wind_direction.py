@@ -207,7 +207,7 @@ neg_i_charge = neg_i_charge.loc[:, neg_i_charge.columns >= 2.5e-9]
 
 concentrations = af.calc_conc_interp(neg_p_nais_original, 4e-9, 6e-9).squeeze()
 
-threshold = 2000
+threshold = 1500
 
 mask = concentrations > threshold
 
@@ -268,8 +268,8 @@ overcharge = f_meas.divide(
     axis=1
 )
 
-start = "2022-03-13 00:00:00"
-end = "2022-03-20 23:59:59"
+start = "2021-01-15 00:00:00"
+end = "2021-01-21 23:59:59"
 overcharge = overcharge.loc[start:end]
 
 overcharge_30_min = overcharge.resample("1h").median()
@@ -291,7 +291,7 @@ S_large = overcharge_30_min.loc[
 S_large_median = S_large.median(axis=1)
 
 concentrations_plotting = concentrations.copy()
-concentrations_plotting.loc[~mask] = np.nan
+#concentrations_plotting.loc[~mask] = np.nan
 concentrations_plotting = concentrations_plotting.loc[start:end]
 concentrations_plotting = concentrations_plotting.resample("1h").median()
 
@@ -337,8 +337,8 @@ wind_plot = wind["wind_direction"].reindex(
 
 # Select timestamps with wind direction 270–360 degrees
 wind_mask = (
-    (wind_plot >= 270) &
-    (wind_plot <= 360)
+    (wind_plot >= 180) &
+    (wind_plot <= 270)
 )
 
 # Apply the same mask to all plotted variables
@@ -405,10 +405,10 @@ ax1.legend(
     loc="upper right"
 )
 
-ax1.set_title("Peking, 2022, week 11, with wind direction accounted for")
+ax1.set_title("Peking, 2020, with wind direction accounted for")
 #ax1.set_ylim(-0.5, 9)
 ax1.set_yscale("log")
 ax2.set_yscale("log")
 
 plt.tight_layout()
-plt.savefig("beijing_N_and_S_one_week_series_with_wind", bbox_inches='tight', dpi=300)
+plt.savefig("beijing_N_and_S_one_week_series_with_wind_0_90", bbox_inches='tight', dpi=300)

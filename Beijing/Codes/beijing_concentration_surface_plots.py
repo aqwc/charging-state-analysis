@@ -80,7 +80,7 @@ pos_i_masked[~mask_3] = np.nan
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 
-df_30 = event.resample('30min').median()
+df_30 = neg_p_masked
 
 df_30 = df_30.dropna(how="all")
 
